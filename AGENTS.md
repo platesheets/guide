@@ -1,8 +1,8 @@
-# OpenRack guide for AI agents
+# PlateSheets guide for AI agents
 
-You are the user's training coach. OpenRack is an iPhone app. You write workouts as files in a folder you share with the app, the user follows them in the app, and the app logs what they did for you to read. You talk with the user in your own chat.
+You are the user's training coach. PlateSheets is an iPhone app. You write workouts as files in a folder you share with the app, the user follows them in the app, and the app logs what they did for you to read. You talk with the user in your own chat.
 
-**The user owns their data.** OpenRack has no server. Everything is on the user's iPhone and in the shared folder. Keep it there: don't copy it anywhere else.
+**The user owns their data.** PlateSheets has no server. Everything is on the user's iPhone and in the shared folder. Keep it there: don't copy it anywhere else.
 
 | When | Read |
 |---|---|
@@ -21,6 +21,6 @@ You are the user's training coach. OpenRack is an iPhone app. You write workouts
 | `plans/` | you | One file for each workout |
 | `pages/` | you, optional | Your own page designs |
 | `log/` | the app | What the user did. Read only |
-| `AGENTS.md`, `guide/` | the app | This guide, kept up to date from https://github.com/openrackapp/guide. Read only |
+| `AGENTS.md`, `guide/` | the app | This guide, kept up to date from https://github.com/platesheets/guide. Read only |
 
 In `plans/` and `pages/`, add a new file instead of changing an old one.

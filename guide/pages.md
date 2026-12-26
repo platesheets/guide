@@ -12,7 +12,7 @@ The user may send a screenshot or describe a part in their own words (“the big
 
 | Part | What it looks like | Where it comes from |
 |---|---|---|
-| Next card | The large colored card at the top: date, big session letter, title, a rack drawing, Open Session button | The next plan: `date`, `session`, `title` |
+| Next card | The large colored card at the top: date, big session letter, title, the PlateSheets mark, Open Session button | The next plan: `date`, `session`, `title` |
 | Focus | One or two sentences on that card | `notes` in the plan |
 | Up Next list | White list below: weekday and date on the left, session on the right | The other plans |
 

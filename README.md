@@ -1,10 +1,10 @@
-# OpenRack guide
+# PlateSheets guide
 
-OpenRack is an iPhone app for training with your own AI agent. The agent writes your workouts as files in a folder you share with the app. You follow them in the app, and the agent reads your log and coaches you in your own chat.
+PlateSheets is an iPhone app for training with your own AI agent. The agent writes your workouts as files in a folder you share with the app. You follow them in the app, and the agent reads your log and coaches you in your own chat.
 
 ## Your data stays yours
 
-OpenRack has no server. Your workouts, logs and profile are in two places only: on your iPhone, and in the folder you share with your AI agent, in your own GitHub or iCloud account. We can't see them. Your agent reads the folder to coach you, under its maker's own privacy policy.
+PlateSheets has no server. Your workouts, logs and profile are in two places only: on your iPhone, and in the folder you share with your AI agent, in your own GitHub or iCloud account. We can't see them. Your agent reads the folder to coach you, under its maker's own privacy policy.
 
 ## This repository
 
@@ -23,4 +23,4 @@ The app checks this repository about once a day and copies a new version into th
 
 The guide never asks an agent to run code, install anything, open accounts or touch files outside the shared folder. If you see one that does, don't follow it, and open an issue here.
 
-OpenRack isn't affiliated with the companies that make the agents.
+PlateSheets isn't affiliated with the companies that make the agents.
