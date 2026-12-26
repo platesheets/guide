@@ -14,3 +14,4 @@ In the log:
 - Read the user's notes (`feedback`) first and answer them.
 - The same swap, shorter rest or new order several times is a preference. Change the plan to match.
 - A skipped exercise or a missing `end` doesn't mean the user gave up.
+- `watch` has runs and heart rate from Apple Health. Compare the splits with the plan. If a value is missing, say so and don't guess.

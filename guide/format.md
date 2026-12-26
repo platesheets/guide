@@ -28,8 +28,25 @@ Which file the app shows:
 - `rest` is seconds between sets. `0` means none.
 - Exercises with only warmup sets go first. The app groups them.
 - `alt_of`: the `id` of the exercise this one can replace. Put it right after that exercise. The user gets a Swap button. If nothing fits, don't add one. It is a full exercise with its own `sets`: `{"id": "leg_press", "name": "Leg Press", "alt_of": "goblet_squat", "sets": [...]}`.
-- `"on": "watch"`: done on a watch. The app shows it without sets.
+- `"on": "watch"`: done on a watch. The app shows it without sets. Add `watch` (below) to send it to Apple Watch.
 - `note` is 60 characters or fewer in Chinese, about 100 in English.
+
+## Apple Watch workouts
+
+For a run, ride or row the user does with Apple Watch. The app sends it to the Workout app on the watch.
+
+```json
+{"format": 1, "session": "Run", "date": "2026-12-28", "title": "4×4", "notes": "Hard but even. Slow down if the last one falls apart",
+ "watch": {"activity": "run", "indoor": false, "steps": [
+  {"kind": "warmup", "sec": 600},
+  {"times": 4, "steps": [{"kind": "work", "name": "Hard", "sec": 240, "pace_min": 330, "pace_max": 340}, {"kind": "recovery", "sec": 180, "hr_min": 110, "hr_max": 150}]},
+  {"kind": "cooldown", "sec": 300}]}}
+```
+
+- `watch` on the plan is a whole workout, and `exercises` can be left out. `watch` on an exercise with `"on": "watch"` is one part of a gym session, such as a finisher.
+- `activity`: `run`, `walk`, `cycle`, `row`, `elliptical` or `stairs`. `indoor` is for treadmills and gym bikes.
+- Each step has `sec` or `m` (meters). With neither, the user ends it on the watch. `times` repeats the steps inside it.
+- A step can have one alert: heart rate (`hr_min`, `hr_max`) or pace in seconds per km (`pace_min` is the faster one). Leave pace out on a treadmill.
 
 ## Logs
 
@@ -48,3 +65,14 @@ Which file the app shows:
 - `swaps`: slot → what was done instead; its sets are logged under the new `id`. `rests`: rest the user changed (`0` = off, often a superset). `order`: the order after dragging. All three last for that workout only.
 - Timed sets have `sec` instead of `reps`. `rpe` and `end` are there only if the user filled them in or tapped Finish.
 - In `feedback`, `exercise` is the exercise the note was written on. `after` is the last set logged before it.
+- `watch`: workouts read from Apple Health, if the user turned that on.
+
+```json
+"watch": [{"id": "…", "activity": "run", "indoor": false, "start": "2026-12-28T07:02:10-07:00", "end": "2026-12-28T07:46:00-07:00",
+  "sec": 2580, "m": 7420, "kcal": 560, "hr": 158, "hr_max": 181, "matched": "plan", "source": "Apple Watch",
+  "splits": [{"name": "Hard 1", "sec": 240, "m": 720, "hr": 163, "hr_max": 172}]}]
+```
+
+  - `sec` leaves out pauses, `m` is meters. Indoor distance is the watch’s estimate. `splits` follow the steps of the plan, or the laps on the watch.
+  - `exercise` says which part of the session it was. `matched` says how the app found the session: `plan` (started from the workout on the watch), `time` (it overlapped the session) or `date` (the only one planned that day, so check it).
+  - A workout that fits no plan gets its own file, such as `2026-12-28-watch-0702.json`.

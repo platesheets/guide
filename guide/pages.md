@@ -68,6 +68,7 @@ Put `data-session="B"` on the `<html>` of a session page.
 | `app:answer?session=B&id=back&value=A little` | Saves the answer to the question on the last page |
 | `app:finish?session=B&then=B-done` | Ends the workout and opens `then` |
 | `app:open?page=E` | Opens another page |
+| `app:watch?session=Run` or `app:watch?session=A&exercise=bike` | Sends that workout, or that part of it, to Apple Watch |
 
 - `n` is the set number for that exercise, from 1, warmups included.
 - Write `&` as `&amp;` in HTML.
