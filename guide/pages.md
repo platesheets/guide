@@ -1,20 +1,47 @@
-# Pages and part names
+# Pages
 
 Most users never need this. Without any files in `pages/`, the app draws every page itself. Write a page only when the user wants a different look, and say so in the chat when you change one.
 
 File names are `<page>.<date>.html`. `today` is the home page, `A` is session A, and `A-done` is the page after it.
 
-## Part names
+## What the user sees
 
-The user can turn on Show Part Names in the app, see what each part is called, and tell you “change the Exercise Card to …”. In your own pages, mark parts with `data-name="Exercise Card"`. Keep these names, and name any new part you add.
+The user may send a screenshot or describe a part in their own words (“the big blue card”, “the circles on the right”). Match it to this table. If two parts could fit, ask which one.
 
-| Page | Names |
-|---|---|
-| Home (`today`) | Next Card, Focus, Up Next List |
-| Session | Page Title, Jump Bar, Section Title, Warm-up List, Exercise Card, How-To, Target, Coach Note, Tool Row (Rest / Swap / Note), Set Row, Rep Buttons |
-| After (`<session>-done`) | Summary List, One Question |
+**Home (`today`)**
 
-To change a part's look, write a page (next section). Focus, Target, Coach Note and How-To take their text from the plan. The Notes and Settings buttons, the rest timer and pop-up sheets belong to the app and can't be changed.
+| Part | What it looks like | Where it comes from |
+|---|---|---|
+| Next card | The large colored card at the top: date, big session letter, title, a rack drawing, Open Session button | The next plan: `date`, `session`, `title` |
+| Focus | One or two sentences on that card | `notes` in the plan |
+| Up Next list | White list below: weekday and date on the left, session on the right | The other plans |
+
+**Session**
+
+| Part | What it looks like | Where it comes from |
+|---|---|---|
+| Page title | Session letter and title at the top, with a link back to Up Next | `session`, `title` |
+| Jump bar | Row of small rounded buttons that stays at the top | Exercise names |
+| Warm-up list | One white card with several exercises, one round button each | Exercises whose sets are all `warmup` |
+| Exercise card | One white card for each exercise | One entry in `exercises` |
+| How-to | A round “?” on the card; tapping it opens short tips | `cues` |
+| Target | Colored line under the name, such as “2 × 3–5 · 240 lb” | The working sets |
+| Coach note | One or two lines of text under the target | `note` |
+| Tool row | Rest, Swap and Note side by side | `rest`; Swap is there when another exercise has `alt_of` |
+| Set header | Small gray line: Set, Weight, Tap reps done | Built in |
+| Set row | One line for each set: number or W, weight, buttons | One entry in `sets` |
+| Rep buttons | Numbered circles on the right. The user taps how many reps they did | `reps_min` to `reps_max` |
+| Stopwatch and empty circle | For timed sets: time it, or log it as planned | `sec` |
+
+**After (`<session>-done`)**: a summary list of what was done.
+
+First see what the request needs:
+
+- **Different words or numbers:** change the plan. No page needed.
+- **A different look or layout:** write a page (next section).
+- **The app's own controls** can't be changed: the buttons at the bottom left (Notes or History, Timer, Settings), the timer bar, and sheets that slide up, such as Rest, Swap, RPE and Notes. Say so.
+
+**Going back:** if the user wants the standard look again, delete your files for that page in `pages/`. If only the last change was wrong, delete the newest one.
 
 ## Writing a page
 
