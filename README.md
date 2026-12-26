@@ -2,6 +2,12 @@
 
 OpenRack is an iPhone app for training with your own AI agent. The agent writes your workouts as files in a folder you share with the app. You follow them in the app, and the agent reads your log and coaches you in your own chat.
 
+## Your data stays yours
+
+OpenRack has no server. Your workouts, logs and profile are in two places only: on your iPhone, and in the folder you share with your AI agent, in your own GitHub or iCloud account. We can't see them. Your agent reads the folder to coach you, under its maker's own privacy policy.
+
+## This repository
+
 This repository is the official guide for the agent. It is the same for everyone and holds no personal data.
 
 - **People:** you don't need to do anything here. Copy the prompt from the app and paste it into your agent.
