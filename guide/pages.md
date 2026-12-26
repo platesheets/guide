@@ -28,9 +28,9 @@ The user may send a screenshot or describe a part in their own words (“the big
 | Target | Colored line under the name, such as “2 × 3–5 · 240 lb” | The working sets |
 | Coach note | One or two lines of text under the target | `note` |
 | Tool row | Rest, Swap and Note side by side | `rest`; Swap is there when another exercise has `alt_of` |
-| Set header | Small gray line: Set, Weight, Tap reps done | Built in |
-| Set row | One line for each set: number or W, weight, buttons | One entry in `sets` |
-| Rep buttons | Numbered circles on the right. The user taps how many reps they did | `reps_min` to `reps_max` |
+| Set header | Small gray line: Set, Weight, and lb or kg, which the user taps to switch | Built in |
+| Set row | One line for each set: number or W, weight in a box (tap to change it), buttons. The next set is tinted with a bar on the left | One entry in `sets` |
+| Rep buttons | Numbered circles on the right. The user taps how many reps they did | `reps`, or `reps_min` to `reps_max` |
 | Stopwatch and empty circle | For timed sets: time it, or log it as planned | `sec` |
 
 **After (`<session>-done`)**: a summary list of what was done.
@@ -39,7 +39,7 @@ First see what the request needs:
 
 - **Different words or numbers:** change the plan. No page needed.
 - **A different look or layout:** write a page (next section).
-- **The app's own controls** can't be changed: the buttons at the bottom left (Notes or Workouts, Timer, Settings), the timer bar, and sheets that slide up, such as Rest, Swap, RPE and Notes. Say so.
+- **The app's own controls** can't be changed: the buttons at the bottom left (Notes or Workouts, Timer, Settings), the timer bars, the lock screen display, and sheets that slide up, such as Rest, Swap, RPE and Notes. Say so.
 
 **Going back:** if the user wants the standard look again, delete your files for that page in `pages/`. If only the last change was wrong, delete the newest one.
 
@@ -56,9 +56,10 @@ Put `data-session="B"` on the `<html>` of a session page.
 | Link | What the app does |
 |---|---|
 | `app:log?session=B&exercise=dl_bb&n=4&lb=240&reps=5&type=normal&rest=180` | Logs a set and starts the rest timer if there is a `rest`. Logging the same set again changes it |
-| `app:edit?session=B&exercise=dl_bb&n=4&lb=240&reps=5&type=normal&name=Deadlift` | Opens the edit sheet for weight, reps and type, or to delete the set |
+| `app:edit?session=B&exercise=dl_bb&n=4&lb=240&reps=5&type=normal&name=Deadlift` | Opens the edit sheet for weight, reps and type. Before the set is logged, saving only changes the row |
+| `app:unit?session=B&exercise=dl_bb` | Switches the exercise between lb and kg |
 | `app:unlog?session=B&exercise=dl_bb&n=4` | Marks a logged set as not done. The app offers Undo |
-| `app:stopwatch?session=B&exercise=hollow_rock&n=1&target=30&type=normal` | Stopwatch. It signals at `target` and keeps counting. Stopping it logs the real seconds |
+| `app:stopwatch?session=B&exercise=hollow_rock&n=1&target=30&type=normal` | Stopwatch. It signals at `target` and keeps counting. Stopping it logs the real seconds. With `each_side` in the plan it times both sides |
 | `app:timer?sec=180` | Counts down, logs nothing |
 | `app:choose?session=B&slot=dl_bb` | Opens a sheet with the exercises this slot can use, taken from the plan's `alt_of` |
 | `app:swap?session=B&slot=dl_bb&to=dl_smith` | Swaps the exercise in this slot (see `data-slot`) |
@@ -78,8 +79,9 @@ Put `data-session="B"` on the `<html>` of a session page.
 
 | Attribute | What the app does |
 |---|---|
-| `data-set="dl_bb.4"` | Adds the class `is-done` once the set is logged |
-| `data-value="dl_bb.4.text"` | Becomes what was done, such as “240 × 5”. Also `lb`, `reps`, `sec`, `tag` (W / F / D) and `rpe` (“@8”) |
+| `data-set="dl_bb.4"` | Adds the class `is-done` once the set is logged, and `is-next` on the set to do next |
+| `data-value="dl_bb.4.text"` | Becomes what was done, such as “240 × 5”. Also `lb`, `reps`, `sec`, `did` (“× 5”), `tag` (W / F / D) and `rpe` (“@8”). `load` and `unit` (“240”, “lb”) follow the user’s changes before the set is done too; so does `count`, the reps of a fixed set |
+| `data-unit="dl_bb"` | Becomes “lb” or “kg” |
 | `data-actual="dl_bb"` | All working sets of the exercise, such as “240 × 5, 4”. Empty if skipped |
 | `data-hide-if-empty` | Hides the element while its `data-actual` is empty |
 | `data-slot="dl_bb" data-option="dl_smith"` | One block for each exercise in a slot. The app shows the chosen one (default: same name as the slot). Write `hidden` on the others |

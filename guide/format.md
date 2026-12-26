@@ -24,8 +24,9 @@ Which file the app shows:
 - `type`: `warmup`, `normal`, `failure` or `dropset`.
 - Weight is `lb` or `kg`. For dumbbells, give the weight of one. If you don't know the weight, leave it out and say in `note` how to choose. That goes for warmup sets too. For bodyweight exercises add `"bodyweight": true`.
 - Reps: a fixed number is `reps`. A range is `reps_min` and `reps_max`, and the user taps the number they did (up to 6 choices). One-sided exercises count reps per side; say “each side” in `note`.
-- Anything timed, cardio included, uses `sec` instead of reps. For one-sided holds, `sec` is per side.
-- `rest` is seconds between sets. `0` means none.
+- Anything timed, cardio included, uses `sec` instead of reps. For one-sided holds, `sec` is per side; add `"each_side": true` to the exercise and the stopwatch times both sides.
+- `rest` is seconds after a working set. `0` means none. Warmup sets never start it.
+- `superset`: the same short name (such as `"s1"`) on the exercises done in turns. The app goes from one to the next without a rest, and rests after the last.
 - Exercises with only warmup sets go first. The app groups them.
 - `alt_of`: the `id` of the exercise this one can replace. Put it right after that exercise. The user gets a Swap button. If nothing fits, don't add one. It is a full exercise with its own `sets`: `{"id": "leg_press", "name": "Leg Press", "alt_of": "goblet_squat", "sets": [...]}`.
 - `"on": "watch"`: done on a watch. The app shows it without sets. Add `watch` (below) to send it to Apple Watch.
@@ -63,7 +64,8 @@ For a run, ride or row the user does with Apple Watch. The app sends it to the W
 - A second workout of the same session on the same day is `2026-12-29-B.2.json`. Notes written outside a workout are in `2026-12-29-feedback.json`.
 - One logged set is enough for a session to count as done, with or without `end`. `plan` is the date of the plan that was done, without the extra letter. `page` is there only when you wrote the page yourself.
 - `swaps`: slot → what was done instead; its sets are logged under the new `id`. `rests`: rest the user changed (`0` = off, often a superset). `order`: the order after dragging. All three last for that workout only.
-- Timed sets have `sec` instead of `reps`. `rpe` and `end` are there only if the user filled them in or tapped Finish.
+- The user can switch an exercise between lb and kg, so a log can be in the other unit. Write the next plan in the unit they logged.
+- Timed sets have `sec` instead of `reps`; `sec2` is the second side. `rpe` and `end` are there only if the user filled them in or tapped Finish.
 - In `feedback`, `exercise` is the exercise the note was written on. `after` is the last set logged before it.
 - `watch`: workouts read from Apple Health, if the user turned that on.
 
