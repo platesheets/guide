@@ -2,7 +2,7 @@
 
 Most users never need this. Without any files in `pages/`, the app draws every page itself. Write a page only when the user wants a different look, and say so in the chat when you change one.
 
-File names are `<page>.<date>.html`. `today` is the home page, `A` is session A, and `A-done` is the page after it.
+File names are `<page>.<date>.html`. A session page belongs to the plan with the same date. A plan with no page of its own gets the built-in look. `today` is the home page, `A` is session A, and `A-done` is the page after it.
 
 ## What the user sees
 
@@ -39,7 +39,7 @@ First see what the request needs:
 
 - **Different words or numbers:** change the plan. No page needed.
 - **A different look or layout:** write a page (next section).
-- **The app's own controls** can't be changed: the buttons at the bottom left (Notes or History, Timer, Settings), the timer bar, and sheets that slide up, such as Rest, Swap, RPE and Notes. Say so.
+- **The app's own controls** can't be changed: the buttons at the bottom left (Notes or Workouts, Timer, Settings), the timer bar, and sheets that slide up, such as Rest, Swap, RPE and Notes. Say so.
 
 **Going back:** if the user wants the standard look again, delete your files for that page in `pages/`. If only the last change was wrong, delete the newest one.
 
