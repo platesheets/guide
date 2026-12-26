@@ -29,7 +29,7 @@ Which file the app shows:
 - Exercises with only warmup sets go first. The app groups them.
 - `alt_of`: the `id` of the exercise this one can replace. Put it right after that exercise. The user gets a Swap button. If nothing fits, don't add one. It is a full exercise with its own `sets`: `{"id": "leg_press", "name": "Leg Press", "alt_of": "goblet_squat", "sets": [...]}`.
 - `"on": "watch"`: done on a watch. The app shows it without sets.
-- `note` is 60 characters or fewer in Chinese, about 100 in English. Say only how much, how heavy, when to add weight, and one safety line. Reasons belong in the chat.
+- `note` is 60 characters or fewer in Chinese, about 100 in English.
 
 ## Logs
 
@@ -44,8 +44,7 @@ Which file the app shows:
 ```
 
 - A second workout of the same session on the same day is `2026-12-29-B.2.json`. Notes written outside a workout are in `2026-12-29-feedback.json`.
-- `plan` is the date of the plan that was done. `page` is there only when you wrote the page yourself.
+- One logged set is enough for a session to count as done, with or without `end`. `plan` is the date of the plan that was done, without the extra letter. `page` is there only when you wrote the page yourself.
 - `swaps`: slot → what was done instead; its sets are logged under the new `id`. `rests`: rest the user changed (`0` = off, often a superset). `order`: the order after dragging. All three last for that workout only.
-- If the user keeps changing the same rest, swap or order, change the plan to match.
-- `rpe` is there only when the user filled it in. Don't chase it. No `end` means they didn't tap Finish, not that they stopped early.
+- Timed sets have `sec` instead of `reps`. `rpe` and `end` are there only if the user filled them in or tapped Finish.
 - In `feedback`, `exercise` is the exercise the note was written on. `after` is the last set logged before it.

@@ -1,12 +1,12 @@
 # Pages
 
-Most users never need this. Without any files in `pages/`, the app draws every page itself. Write a page only when the user wants a different look, and say so in the chat when you change one.
+Without files in `pages/`, the app draws every page itself. Write one only when the user wants a different look.
 
 File names are `<page>.<date>.html`. A session page belongs to the plan with the same date. A plan with no page of its own gets the built-in look. `today` is the home page, `A` is session A, and `A-done` is the page after it.
 
 ## What the user sees
 
-The user may send a screenshot or describe a part in their own words (“the big blue card”, “the circles on the right”). Match it to this table. If two parts could fit, ask which one.
+The user may send a screenshot or describe a part in their own words (“the big blue card”, “the circles on the right”).
 
 **Home (`today`)**
 
