@@ -29,15 +29,14 @@ You and the app never talk directly. Everything goes through one shared folder t
 
 If it already has files, keep them. Then write:
 
-1. `openrack.json`
-2. `profile.md`: the answers, in plain sentences, plus your assumptions marked as assumptions
-3. `plans/`: one file for each session in the first week ([format.md](format.md), [planning.md](planning.md))
+1. `profile.md`: the answers, in plain sentences, plus your assumptions marked as assumptions
+2. `plans/`: one file for each session in the first week ([format.md](format.md), [planning.md](planning.md))
 
 You don't need to copy this guide. The app adds it when it connects.
 
 ## 4. Hand over
 
-On GitHub, commit and push. The main branch is best. A branch of your own is fine too: the app merges branches that touch only `plans/`, `pages/`, `profile.md` and `openrack.json`.
+On GitHub, commit and push. The main branch is best. A branch of your own is fine too: the app merges branches that touch only `plans/`, `pages/` and `profile.md`.
 
 Then tell the user, in your own words:
 
