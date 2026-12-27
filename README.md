@@ -4,7 +4,7 @@ PlateSheets is an iPhone app for training with your own AI agent. The agent writ
 
 ## Your data stays yours
 
-PlateSheets has no server. Your workouts, logs and profile are in two places only: on your iPhone, and in the folder you share with your AI agent, in your own GitHub or iCloud account. We can't see them. Your agent reads the folder to coach you, under its maker's own privacy policy.
+We don't store your data. Your workouts, logs and profile are in two places only: on your iPhone, and in the folder you share with your AI agent, in your own GitHub or iCloud account. We can't see them. Your agent reads the folder to coach you, under its maker's own privacy policy.
 
 ## This repository
 
