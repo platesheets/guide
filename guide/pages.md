@@ -27,7 +27,9 @@ The user may send a screenshot or describe a part in their own words (“the big
 | How-to | A round “?” on the card; tapping it opens short tips | `cues` |
 | Target | Colored line under the name, such as “2 × 3–5 · 240 lb” | The working sets |
 | Coach note | One or two lines of text under the target | `note` |
-| Tool row | Rest, lb or kg, Swap, Note and + Set side by side. lb kg switches the unit. + Set adds a set for this workout only | `rest`; Swap is there when another exercise has `alt_of` |
+| Swap | A round button with two arrows, right of the exercise name | Another exercise with `alt_of` this one |
+| Tool row | Rest and Note side by side | `rest` |
+| Edit sheet | Tap the weight. Weight, lb or kg, reps, set type, RPE, Add Set, Remove Set. Sets added or removed last for this workout only | Built in |
 | Set row | One line for each set: number or W, weight in a box (tap to change it), buttons. The next set is tinted with a bar on the left | One entry in `sets` |
 | Rep buttons | Numbered circles on the right. The user taps how many reps they did | `reps`, or `reps_min` to `reps_max` |
 | Remove | Swipe a set to the left. For this workout only | Built in, on every `data-set` row |
@@ -48,7 +50,7 @@ First see what the request needs:
 
 ## Writing a page
 
-A page is plain HTML and CSS for a phone held upright. `pages/style.css` has the default look; use it, change it or skip it. The app opens `today` first.
+A page is plain HTML and CSS for a phone held upright. `pages/style.css` has the default look; use it, change it or skip it. The app opens `today` first. On `today`, link every workout you list with `app:open`, and only list ones that have a plan.
 
 **Not allowed:** scripts (`<script>`, `onclick`, `javascript:`), outside addresses, `<iframe>`. They won't run. Images go in `pages/img/`. Use fonts that come with iOS. Fold things with `<details>`; jump within a page with `#id`.
 
