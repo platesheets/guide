@@ -81,7 +81,7 @@ Put `data-session="B"` on the `<html>` of a session page.
 |---|---|
 | `data-set="dl_bb.4"` | Adds the class `is-done` once the set is logged, and `is-next` on the set to do next |
 | `data-value="dl_bb.4.text"` | Becomes what was done, such as “240 × 5”. Also `lb`, `reps`, `sec`, `did` (“× 5”), `tag` (W / F / D) and `rpe` (“@8”). `load` and `unit` (“240”, “lb”) follow the user’s changes before the set is done too; so does `count`, the reps of a fixed set |
-| `data-unit="dl_bb"` | Becomes “lb” or “kg” |
+| `data-unit="dl_bb"` | Becomes “lb” or “kg”. If it has elements inside, they stay and only `data-now` changes to `lb` or `kg`, so you can show both and mark the one in use |
 | `data-actual="dl_bb"` | All working sets of the exercise, such as “240 × 5, 4”. Empty if skipped |
 | `data-hide-if-empty` | Hides the element while its `data-actual` is empty |
 | `data-slot="dl_bb" data-option="dl_smith"` | One block for each exercise in a slot. The app shows the chosen one (default: same name as the slot). Write `hidden` on the others |
