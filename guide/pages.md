@@ -27,14 +27,14 @@ The user may send a screenshot or describe a part in their own words (“the big
 | How-to | A round “?” on the card; tapping it opens short tips | `cues` |
 | Target | Colored line under the name, such as “2 × 3–5 · 240 lb” | The working sets |
 | Coach note | One or two lines of text under the target | `note` |
-| Tool row | Rest, Swap and Note side by side | `rest`; Swap is there when another exercise has `alt_of` |
-| Set header | Small gray line: Set, Weight, and lb or kg, which the user taps to switch | Built in |
+| Tool row | Rest, lb or kg, Swap, Note and + Set side by side. lb kg switches the unit. + Set adds a set for this workout only | `rest`; Swap is there when another exercise has `alt_of` |
 | Set row | One line for each set: number or W, weight in a box (tap to change it), buttons. The next set is tinted with a bar on the left | One entry in `sets` |
 | Rep buttons | Numbered circles on the right. The user taps how many reps they did | `reps`, or `reps_min` to `reps_max` |
-| Add Set, Remove Set | Under the last set row. For this workout only | Built in |
+| Remove | Swipe a set to the left. For this workout only | Built in, on every `data-set` row |
+| Discard Workout | Small text under Finish once a set is logged. It asks first, then deletes the log | Built in, after the last `app:finish` link |
 | Stopwatch and empty circle | For timed sets: time it, or log it as planned | `sec` |
 
-**A workout without sets** (cardio): `notes` in a large colored box, `cues` as What to Expect, the steps and Send to Apple Watch if there is a `watch`, then Add a Note or Photo and Mark as Done.
+**A workout without sets** (cardio): `notes` in a large colored box, `cues` as What to Expect, the steps and Send to Apple Watch if there is a `watch`, then Add Note, Take Photo and Mark as Done.
 
 **After (`<session>-done`)**: a summary list of what was done.
 
@@ -63,19 +63,20 @@ Put `data-session="B"` on the `<html>` of a session page.
 | `app:unit?session=B&exercise=dl_bb` | Switches the exercise between lb and kg |
 | `app:unlog?session=B&exercise=dl_bb&n=4` | Marks a logged set as not done. The app offers Undo |
 | `app:addset?session=B&exercise=dl_bb` | Adds a set to the exercise. The app copies your last `data-set` row, so a page needs nothing else |
-| `app:removeset?session=B&exercise=dl_bb` | Removes the last set. The app hides that row and offers Undo |
+| `app:removeset?session=B&exercise=dl_bb&n=2` | Removes that set, or the last one without `n`. The app hides the row, renumbers the ones you see and offers Undo. Swiping does the same, so a page doesn't need this link |
 | `app:stopwatch?session=B&exercise=hollow_rock&n=1&target=30&type=normal` | Stopwatch. It signals at `target` and keeps counting. Stopping it logs the real seconds. With `each_side` in the plan it times both sides |
 | `app:timer?sec=180` | Counts down, logs nothing |
 | `app:choose?session=B&slot=dl_bb` | Opens a sheet with the exercises this slot can use, taken from the plan's `alt_of` |
 | `app:swap?session=B&slot=dl_bb&to=dl_smith` | Swaps the exercise in this slot (see `data-slot`) |
 | `app:rest?session=B&exercise=dl_bb&sec=180&name=Deadlift` | Opens the rest sheet. `sec` is the planned rest; the user's change lasts this workout only |
 | `app:rpe?session=B&exercise=dl_bb&n=4&name=Deadlift` | Rates a logged set, RPE 6–10 |
-| `app:note?session=B&exercise=dl_bb&name=Deadlift` | Opens a note tagged with the exercise and time. Leave out `exercise` for the whole workout. Photos are added there too |
+| `app:note?session=B&exercise=dl_bb&name=Deadlift` | Opens a note tagged with the exercise and time. Leave out `exercise` for the whole workout. Photos are added there too; `photo=1` opens the camera right away |
 | `app:answer?session=B&id=back&value=A little` | Saves the answer to the question on the last page |
 | `app:finish?session=B&then=B-done` | Ends the workout and opens `then`. If the plan has no sets, it marks the workout done |
+| `app:discard?session=B` | Asks, then deletes this workout's log. The app adds this link by itself |
 | `app:open?page=E` | Opens another page |
 | `app:review?session=B` | Opens the log of that workout: what was done, the heart rate chart and the raw file |
-| `app:watch?session=Run` or `app:watch?session=A&exercise=bike` | Explains what happens on the watch, then sends that workout, or that part of it |
+| `app:watch?session=Run` or `app:watch?session=A&exercise=bike` | Sends that workout, or that part of it. The first time, it also explains what to do on the watch |
 
 - `n` is the set number for that exercise, from 1, warmups included.
 - Write `&` as `&amp;` in HTML.

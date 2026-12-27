@@ -37,13 +37,13 @@ Which file the app shows:
 Set `exercises` to `[]`. The user sees `notes` in large text, then `cues` under “What to Expect”, a button to add a note or photo, and Mark as Done.
 
 ```json
-{"format": 1, "session": "Z2", "date": "2026-12-30", "title": "Easy Cardio", "notes": "40 min, heart rate 137–150. Bike or elliptical, whichever is free.",
- "cues": ["Start easy: heart rate takes 5–10 minutes to climb into the range", "You can still speak in full sentences", "If it drifts above 150 near the end, lower the resistance and keep moving", "On your watch, start Indoor Cycle or Elliptical yourself"], "exercises": []}
+{"format": 1, "session": "Z2", "date": "2026-12-30", "title": "Easy Cardio", "notes": "40 min, heart rate 137–150. Exercise bike, level 10. Elliptical if it’s taken.",
+ "cues": ["Start easy: heart rate takes 5–10 minutes to climb into the range", "You can still speak in full sentences", "If it drifts above 150 near the end, lower the resistance and keep moving", "On your watch, start Indoor Cycle yourself"], "exercises": []}
 ```
 
 - `notes`: the target in one or two short sentences, such as time and heart rate.
 - `cues`: 3 to 5 lines on setting up the machine, how it should feel and what to do when it doesn't.
-- Name the machine only if it matters. A ride counts for the only workout without sets planned that day, whatever machine the user chose.
+- Name the machine, how to set it up (level, seat, speed), and a second choice in case it's taken. If the user rides the second choice, it still counts for this workout.
 
 ## Apple Watch workouts
 
@@ -70,13 +70,14 @@ For a run, ride or row where the watch should time each part, such as intervals.
 {"format": 1, "session": "B", "plan": "2026-12-29", "start": "2026-12-29T07:10:00-07:00", "end": "2026-12-29T08:02:00-07:00",
  "sets": [{"exercise": "dl_bb", "n": 4, "type": "normal", "lb": 240, "reps": 5, "rpe": 8, "at": "2026-12-29T07:31:00-07:00"}],
  "answers": {"back": "A little"},
- "swaps": {"dl_bb": "dl_smith"}, "rests": {"ohp_db": 0}, "counts": {"ohp_db": 4}, "order": ["s-barbell", "ohp_db", "dl_bb"],
+ "swaps": {"dl_bb": "dl_smith"}, "rests": {"ohp_db": 0}, "counts": {"ohp_db": 4}, "removed": ["dl_bb.2"], "order": ["s-barbell", "ohp_db", "dl_bb"],
  "feedback": [{"at": "2026-12-29T07:33:00-07:00", "page": "B", "exercise": "dl_smith", "after": "dl_smith.4", "text": "Grip gave out first on set two", "photos": ["photos/2026-12-29-073310.jpg"]}]}
 ```
 
 - A second workout of the same session on the same day is `2026-12-29-B.2.json`. Notes written outside a workout are in `2026-12-29-feedback.json`.
 - One logged set is enough for a session to count as done, with or without `end`. A workout without sets has `"done": true` once the user marks it; `start` and `end` are then only when they tapped, not how long it took. `plan` is the date of the plan that was done, without the extra letter. `page` is there only when you wrote the page yourself.
-- `swaps`: slot → what was done instead; its sets are logged under the new `id`. `rests`: rest the user changed (`0` = off, often a superset). `order`: the order after dragging. `counts`: how many sets the exercise had after the user added or removed some, warmups included. All four last for that workout only.
+- `swaps`: slot → what was done instead; its sets are logged under the new `id`. `rests`: rest the user changed (`0` = off, often a superset). `order`: the order after dragging. `counts`: how many sets the exercise had after the user added some, warmups included. `removed`: sets the user took out; the others keep their `n`. All five last for that workout only.
+- The user can delete a workout. Its file is then gone; don't write it again, and plan as if it never happened.
 - The user can switch an exercise between lb and kg, so a log can be in the other unit. Write the next plan in the unit they logged.
 - Timed sets have `sec` instead of `reps`; `sec2` is the second side. `rpe` and `end` are there only if the user filled them in or tapped Finish.
 - In `feedback`, `exercise` is the exercise the note was written on. `after` is the last set logged before it. `photos` are files in `log/`, so the one above is `log/photos/2026-12-29-073310.jpg`. The app makes them small. Read only, like the rest of `log/`.
