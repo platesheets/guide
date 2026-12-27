@@ -11,7 +11,8 @@ Write the changed sessions, and keep about a week planned ahead.
 
 In the log:
 
-- Read the user's notes (`feedback`) first and answer them.
-- The same swap, shorter rest or new order several times is a preference. Change the plan to match.
+- Read the user's notes (`feedback`) first and answer them. Open every photo in `photos`: it is often a machine's screen or settings. Use the numbers you can read, and say which ones you can't.
+- The same swap, extra set, shorter rest or new order several times is a preference. Change the plan to match.
 - A skipped exercise or a missing `end` doesn't mean the user gave up.
+- `done` without `watch` means the user marked it done and nothing was measured. Take the numbers from their note or photo, or ask once.
 - `watch` has runs and heart rate from Apple Health. Compare the splits with the plan. If a value is missing, say so and don't guess.

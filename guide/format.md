@@ -32,9 +32,22 @@ Which file the app shows:
 - `"on": "watch"`: done on a watch. The app shows it without sets. Add `watch` (below) to send it to Apple Watch.
 - `note` is 60 characters or fewer in Chinese, about 100 in English.
 
+## Cardio and other workouts without sets
+
+Set `exercises` to `[]`. The user sees `notes` in large text, then `cues` under “What to Expect”, a button to add a note or photo, and Mark as Done.
+
+```json
+{"format": 1, "session": "Z2", "date": "2026-12-30", "title": "Easy Cardio", "notes": "40 min, heart rate 137–150. Bike or elliptical, whichever is free.",
+ "cues": ["Start easy: heart rate takes 5–10 minutes to climb into the range", "You can still speak in full sentences", "If it drifts above 150 near the end, lower the resistance and keep moving", "On your watch, start Indoor Cycle or Elliptical yourself"], "exercises": []}
+```
+
+- `notes`: the target in one or two short sentences, such as time and heart rate.
+- `cues`: 3 to 5 lines on setting up the machine, how it should feel and what to do when it doesn't.
+- Name the machine only if it matters. A ride counts for the only workout without sets planned that day, whatever machine the user chose.
+
 ## Apple Watch workouts
 
-For a run, ride or row the user does with Apple Watch. The app sends it to the Workout app on the watch.
+For a run, ride or row where the watch should time each part, such as intervals. `notes` and `cues` work as above. The user taps Send to Apple Watch.
 
 ```json
 {"format": 1, "session": "Run", "date": "2026-12-28", "title": "4×4", "notes": "Hard but even. Slow down if the last one falls apart",
@@ -57,16 +70,16 @@ For a run, ride or row the user does with Apple Watch. The app sends it to the W
 {"format": 1, "session": "B", "plan": "2026-12-29", "start": "2026-12-29T07:10:00-07:00", "end": "2026-12-29T08:02:00-07:00",
  "sets": [{"exercise": "dl_bb", "n": 4, "type": "normal", "lb": 240, "reps": 5, "rpe": 8, "at": "2026-12-29T07:31:00-07:00"}],
  "answers": {"back": "A little"},
- "swaps": {"dl_bb": "dl_smith"}, "rests": {"ohp_db": 0}, "order": ["s-barbell", "ohp_db", "dl_bb"],
- "feedback": [{"at": "2026-12-29T07:33:00-07:00", "page": "B", "exercise": "dl_smith", "after": "dl_smith.4", "text": "Grip gave out first on set two"}]}
+ "swaps": {"dl_bb": "dl_smith"}, "rests": {"ohp_db": 0}, "counts": {"ohp_db": 4}, "order": ["s-barbell", "ohp_db", "dl_bb"],
+ "feedback": [{"at": "2026-12-29T07:33:00-07:00", "page": "B", "exercise": "dl_smith", "after": "dl_smith.4", "text": "Grip gave out first on set two", "photos": ["photos/2026-12-29-073310.jpg"]}]}
 ```
 
 - A second workout of the same session on the same day is `2026-12-29-B.2.json`. Notes written outside a workout are in `2026-12-29-feedback.json`.
-- One logged set is enough for a session to count as done, with or without `end`. `plan` is the date of the plan that was done, without the extra letter. `page` is there only when you wrote the page yourself.
-- `swaps`: slot → what was done instead; its sets are logged under the new `id`. `rests`: rest the user changed (`0` = off, often a superset). `order`: the order after dragging. All three last for that workout only.
+- One logged set is enough for a session to count as done, with or without `end`. A workout without sets has `"done": true` once the user marks it; `start` and `end` are then only when they tapped, not how long it took. `plan` is the date of the plan that was done, without the extra letter. `page` is there only when you wrote the page yourself.
+- `swaps`: slot → what was done instead; its sets are logged under the new `id`. `rests`: rest the user changed (`0` = off, often a superset). `order`: the order after dragging. `counts`: how many sets the exercise had after the user added or removed some, warmups included. All four last for that workout only.
 - The user can switch an exercise between lb and kg, so a log can be in the other unit. Write the next plan in the unit they logged.
 - Timed sets have `sec` instead of `reps`; `sec2` is the second side. `rpe` and `end` are there only if the user filled them in or tapped Finish.
-- In `feedback`, `exercise` is the exercise the note was written on. `after` is the last set logged before it.
+- In `feedback`, `exercise` is the exercise the note was written on. `after` is the last set logged before it. `photos` are files in `log/`, so the one above is `log/photos/2026-12-29-073310.jpg`. The app makes them small. Read only, like the rest of `log/`.
 - `watch`: workouts read from Apple Health, if the user turned that on.
 
 ```json
@@ -76,5 +89,5 @@ For a run, ride or row the user does with Apple Watch. The app sends it to the W
 ```
 
   - `sec` leaves out pauses, `m` is meters. Indoor distance is the watch’s estimate. `splits` follow the steps of the plan, or the laps on the watch.
-  - `exercise` says which part of the session it was. `matched` says how the app found the session: `plan` (started from the workout on the watch), `time` (it overlapped the session) or `date` (the only one planned that day, so check it).
+  - `exercise` says which part of the session it was. `matched` says how the app found the session: `plan` (started from the workout on the watch), `time` (it overlapped the session) or `date` (the only one planned that day, maybe on another machine, so check it).
   - A workout that fits no plan gets its own file, such as `2026-12-28-watch-0702.json`.

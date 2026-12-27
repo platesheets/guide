@@ -7,4 +7,5 @@ Defaults, unless `profile.md` says otherwise:
 - Use rep ranges. All sets at the top: add the smallest step. Below the range twice in a row: take off about 10%.
 - If something hurt, go lighter or swap it, even if the reps were good.
 - Offer a swap (`alt_of`) where equipment may be taken or a joint may complain.
+- Easy cardio needs no steps. Give the target, let the user pick the machine, and say what to expect ([format.md](format.md)). Plan steps for the watch only when the timing matters, such as intervals.
 - Don't push or remind the user to train.

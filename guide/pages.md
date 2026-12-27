@@ -31,7 +31,10 @@ The user may send a screenshot or describe a part in their own words (“the big
 | Set header | Small gray line: Set, Weight, and lb or kg, which the user taps to switch | Built in |
 | Set row | One line for each set: number or W, weight in a box (tap to change it), buttons. The next set is tinted with a bar on the left | One entry in `sets` |
 | Rep buttons | Numbered circles on the right. The user taps how many reps they did | `reps`, or `reps_min` to `reps_max` |
+| Add Set, Remove Set | Under the last set row. For this workout only | Built in |
 | Stopwatch and empty circle | For timed sets: time it, or log it as planned | `sec` |
+
+**A workout without sets** (cardio): `notes` in a large colored box, `cues` as What to Expect, the steps and Send to Apple Watch if there is a `watch`, then Add a Note or Photo and Mark as Done.
 
 **After (`<session>-done`)**: a summary list of what was done.
 
@@ -39,7 +42,7 @@ First see what the request needs:
 
 - **Different words or numbers:** change the plan. No page needed.
 - **A different look or layout:** write a page (next section).
-- **The app's own controls** can't be changed: the buttons at the bottom left (Notes or Workouts, Timer, Settings), the timer bars, the lock screen display, and sheets that slide up, such as Rest, Swap, RPE and Notes. Say so.
+- **The app's own controls** can't be changed: the buttons at the bottom left (Notes or Workouts, Timer, Settings), the timer bars, the lock screen display, and sheets that slide up, such as Rest, Swap, RPE, Notes and Apple Watch. Say so.
 
 **Going back:** if the user wants the standard look again, delete your files for that page in `pages/`. If only the last change was wrong, delete the newest one.
 
@@ -59,17 +62,19 @@ Put `data-session="B"` on the `<html>` of a session page.
 | `app:edit?session=B&exercise=dl_bb&n=4&lb=240&reps=5&type=normal&name=Deadlift` | Opens the edit sheet for weight, reps and type. Before the set is logged, saving only changes the row |
 | `app:unit?session=B&exercise=dl_bb` | Switches the exercise between lb and kg |
 | `app:unlog?session=B&exercise=dl_bb&n=4` | Marks a logged set as not done. The app offers Undo |
+| `app:addset?session=B&exercise=dl_bb` | Adds a set to the exercise. The app copies your last `data-set` row, so a page needs nothing else |
+| `app:removeset?session=B&exercise=dl_bb` | Removes the last set. The app hides that row and offers Undo |
 | `app:stopwatch?session=B&exercise=hollow_rock&n=1&target=30&type=normal` | Stopwatch. It signals at `target` and keeps counting. Stopping it logs the real seconds. With `each_side` in the plan it times both sides |
 | `app:timer?sec=180` | Counts down, logs nothing |
 | `app:choose?session=B&slot=dl_bb` | Opens a sheet with the exercises this slot can use, taken from the plan's `alt_of` |
 | `app:swap?session=B&slot=dl_bb&to=dl_smith` | Swaps the exercise in this slot (see `data-slot`) |
 | `app:rest?session=B&exercise=dl_bb&sec=180&name=Deadlift` | Opens the rest sheet. `sec` is the planned rest; the user's change lasts this workout only |
 | `app:rpe?session=B&exercise=dl_bb&n=4&name=Deadlift` | Rates a logged set, RPE 6–10 |
-| `app:note?session=B&exercise=dl_bb&name=Deadlift` | Opens a note tagged with the exercise and time |
+| `app:note?session=B&exercise=dl_bb&name=Deadlift` | Opens a note tagged with the exercise and time. Leave out `exercise` for the whole workout. Photos are added there too |
 | `app:answer?session=B&id=back&value=A little` | Saves the answer to the question on the last page |
-| `app:finish?session=B&then=B-done` | Ends the workout and opens `then` |
+| `app:finish?session=B&then=B-done` | Ends the workout and opens `then`. If the plan has no sets, it marks the workout done |
 | `app:open?page=E` | Opens another page |
-| `app:watch?session=Run` or `app:watch?session=A&exercise=bike` | Sends that workout, or that part of it, to Apple Watch |
+| `app:watch?session=Run` or `app:watch?session=A&exercise=bike` | Explains what happens on the watch, then sends that workout, or that part of it |
 
 - `n` is the set number for that exercise, from 1, warmups included.
 - Write `&` as `&amp;` in HTML.
@@ -89,6 +94,7 @@ Put `data-session="B"` on the `<html>` of a session page.
 | `data-sort-fixed="s-barbell"` | Can't be dragged but keeps a place, such as a section title |
 | `data-sort-nav` | The `#id` links inside follow the new order |
 | `data-rest="dl_bb"` | Becomes the user's rest time, such as “1:30” or “Off” |
-| `data-note="dl_bb"` | Becomes the user's note for this exercise; hidden if there is none |
+| `data-note="dl_bb"` | Becomes the user's note for this exercise; hidden if there is none. `data-note=""` shows the notes on the whole workout |
 | `data-answer="back=A little"` | Adds `is-done` when chosen |
+| `is-finished` | A class on `<html>` once a workout without sets is done |
 | `data-timer` | Time left. `<html>` has `is-timing` while it runs |
