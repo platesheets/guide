@@ -85,9 +85,11 @@ For a run, ride or row where the watch should time each part, such as intervals.
 ```json
 "watch": [{"id": "…", "activity": "run", "indoor": false, "start": "2026-12-28T07:02:10-07:00", "end": "2026-12-28T07:46:00-07:00",
   "sec": 2580, "m": 7420, "kcal": 560, "hr": 158, "hr_max": 181, "matched": "plan", "source": "Apple Watch",
-  "splits": [{"name": "Hard 1", "sec": 240, "m": 720, "hr": 163, "hr_max": 172}]}]
+  "splits": [{"name": "Hard 1", "sec": 240, "m": 720, "hr": 163, "hr_max": 172}],
+  "series": {"every": 10, "hr": [98,104,null,111], "m": [25,28,28,29]}}]
 ```
 
   - `sec` leaves out pauses, `m` is meters. Indoor distance is the watch’s estimate. `splits` follow the steps of the plan, or the laps on the watch.
+  - `series` runs from start to end, pauses included, with one value every `every` seconds: average heart rate, and meters covered in those seconds if there is a distance. `null` means no reading. Use it for time in a zone, drift, or the last minute of an interval.
   - `exercise` says which part of the session it was. `matched` says how the app found the session: `plan` (started from the workout on the watch), `time` (it overlapped the session) or `date` (the only one planned that day, maybe on another machine, so check it).
   - A workout that fits no plan gets its own file, such as `2026-12-28-watch-0702.json`.

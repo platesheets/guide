@@ -74,6 +74,7 @@ Put `data-session="B"` on the `<html>` of a session page.
 | `app:answer?session=B&id=back&value=A little` | Saves the answer to the question on the last page |
 | `app:finish?session=B&then=B-done` | Ends the workout and opens `then`. If the plan has no sets, it marks the workout done |
 | `app:open?page=E` | Opens another page |
+| `app:review?session=B` | Opens the log of that workout: what was done, the heart rate chart and the raw file |
 | `app:watch?session=Run` or `app:watch?session=A&exercise=bike` | Explains what happens on the watch, then sends that workout, or that part of it |
 
 - `n` is the set number for that exercise, from 1, warmups included.
