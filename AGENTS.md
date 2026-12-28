@@ -26,6 +26,7 @@ You write workouts as files in a folder you share with the app. You talk with th
 | `profile.md` | you | What you know about the user. It wins over this guide |
 | `plans/` | you | One file for each workout |
 | `pages/` | you, optional | Your own page designs |
+| `history.json` | you, optional | Lifts from before PlateSheets, so the app can show last time ([guide/format.md](guide/format.md)) |
 | `coach/` | you, optional | Your own notes, history and reviews, sorted any way you like. The app never opens it |
 | `log/` | the app | What the user did. Read only |
 | `AGENTS.md`, `guide/` | the app | This guide, kept up to date from https://github.com/platesheets/guide. Read only |

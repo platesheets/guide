@@ -96,3 +96,14 @@ For a run, ride or row where the watch should time each part, such as intervals.
   - `route` is a file in `log/`, such as `log/routes/2026-12-28-070210.json`: `t` (seconds from the start), `lat`, `lon` and `alt`, about one point a second. It is long, so read it with a script and only when you need it. It can show where the user lives. Never copy it anywhere.
   - `exercise` says which part of the session it was. `matched` says how the app found the session: `plan` (started from the workout on the watch), `time` (it overlapped the session) or `date` (the only one planned that day, maybe on another machine, so check it).
   - A workout that fits no plan gets its own file, such as `2026-12-28-watch-0702.json`.
+
+## `history.json`: lifts from before PlateSheets
+
+The app shows what the user did last time on each exercise card, and every time before that when they tap it. It finds this in `log/` by exercise `id`, so **keep the same `id` for the same exercise in every plan**. If the user has a log from another app, put it here once:
+
+```json
+{"format": 1, "exercises": {"dl_bb": [{"date": "2026-10-19", "sets": [{"lb": 225, "reps": 5}, {"lb": 235, "reps": 3, "rpe": 8.5}]}]}}
+```
+
+- The keys are the `id`s in your plans. `sets` take `lb` or `kg`, `reps` or `sec`, and `rpe` and `type` if known. Warmups are not shown.
+- Leave out days that are already in `log/`. Don't guess missing numbers.

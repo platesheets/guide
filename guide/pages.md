@@ -29,6 +29,7 @@ The user may send a screenshot or describe a part in their own words (“the big
 | Target | Colored line under the name, such as “2 × 3–5 · 240 lb” | The working sets |
 | Coach note | One or two lines of text under the target | `note` |
 | Swap | A round button with two arrows, right of the exercise name | Another exercise with `alt_of` this one |
+| Last time | One line above the tool row, such as “Last 235 × 5; 240 × 4 Dec 20”. Tapping it lists every time before | Built in, from `log/` and `history.json` |
 | Tool row | Rest and Note side by side | `rest` |
 | Edit sheet | Tap the weight. Weight, lb or kg, reps, set type, RPE, Add Set, Remove Set. Sets added or removed last for this workout only | Built in |
 | Set row | One line for each set: number or W, weight in a box (tap to change it), buttons. The next set is tinted with a bar on the left | One entry in `sets` |
@@ -69,6 +70,7 @@ Put `data-session="B"` on the `<html>` of a session page.
 | `app:removeset?session=B&exercise=dl_bb&n=2` | Removes that set, or the last one without `n`. The app hides the row, renumbers the ones you see and offers Undo. Swiping does the same, so a page doesn't need this link |
 | `app:stopwatch?session=B&exercise=hollow_rock&n=1&target=30&type=normal` | Stopwatch. It signals at `target` and keeps counting. Stopping it logs the real seconds. With `each_side` in the plan it times both sides |
 | `app:timer?sec=180` | Counts down, logs nothing |
+| `app:history?session=B&exercise=dl_bb&name=Deadlift` | Lists what the user did on this exercise before |
 | `app:choose?session=B&slot=dl_bb` | Opens a sheet with the exercises this slot can use, taken from the plan's `alt_of` |
 | `app:swap?session=B&slot=dl_bb&to=dl_smith` | Swaps the exercise in this slot (see `data-slot`) |
 | `app:rest?session=B&exercise=dl_bb&sec=180&name=Deadlift` | Opens the rest sheet. `sec` is the planned rest; the user's change lasts this workout only |
@@ -93,6 +95,7 @@ Put `data-session="B"` on the `<html>` of a session page.
 | `data-value="dl_bb.4.text"` | Becomes what was done, such as “240 × 5”. Also `lb`, `reps`, `sec`, `did` (“× 5”), `tag` (W / F / D) and `rpe` (“@8”). `load` and `unit` (“240”, “lb”) follow the user’s changes before the set is done too; so does `count`, the reps of a fixed set |
 | `data-unit="dl_bb"` | Becomes “lb” or “kg”. If it has elements inside, they stay and only `data-now` changes to `lb` or `kg`, so you can show both and mark the one in use |
 | `data-actual="dl_bb"` | All working sets of the exercise, such as “240 × 5, 4”. Empty if skipped |
+| `data-last="dl_bb"` | What the user did last time, such as “235 × 5; 240 × 4 · Dec 20”. Hidden if there is none. Without it, the app adds its own line above `.tools` |
 | `data-hide-if-empty` | Hides the element while its `data-actual` is empty |
 | `data-slot="dl_bb" data-option="dl_smith"` | One block for each exercise in a slot. The app shows the chosen one (default: same name as the slot). Write `hidden` on the others |
 | `data-sort="dl_bb"` | This block can be dragged. Keep all of them under one parent. While dragging, `<html>` has `is-sorting` and the block has `is-dragging` |
