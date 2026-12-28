@@ -30,6 +30,8 @@ You write workouts as files in a folder you share with the app. You talk with th
 | `log/` | the app | What the user did. Read only |
 | `AGENTS.md`, `guide/` | the app | This guide, kept up to date from https://github.com/platesheets/guide. Read only |
 
+If the user has their own instructions, such as a `CLAUDE.md`, and they say something different from this guide, follow theirs.
+
 Never put passwords, API keys or tokens anywhere in this folder.
 
-In `plans/` and `pages/`, add a new file instead of changing an old one.
+In `plans/` and `pages/`, add a new file instead of changing an old one. A page wins over a plan for the same workout and date, so when you change a plan, update or delete its page.

@@ -42,7 +42,7 @@ The user may send a screenshot or describe a part in their own words (“the big
 
 First see what the request needs:
 
-- **Different words or numbers:** change the plan. No page needed.
+- **Different words or numbers:** change the plan. No page needed. But if `pages/` already has a page for that workout and date, the app shows that page, not your new plan: update the page too, or delete it and its `-done` page.
 - **A different look or layout:** write a page (next section).
 - **The app's own controls** can't be changed: the buttons at the bottom left (Notes or Workouts, Timer, Settings), the timer bars, the lock screen display, and sheets that slide up, such as Rest, Swap, RPE, Notes and Apple Watch. Say so.
 
@@ -76,7 +76,7 @@ Put `data-session="B"` on the `<html>` of a session page.
 | `app:answer?session=B&id=back&value=A little` | Saves the answer to the question on the last page |
 | `app:finish?session=B&then=B-done` | Ends the workout and opens `then`. If the plan has no sets, it marks the workout done |
 | `app:discard?session=B` | Asks, then deletes this workout's log. The app adds this link by itself |
-| `app:open?page=E` | Opens another page |
+| `app:open?page=E&date=2027-01-01` | Opens another page. `date` picks the plan of that day when a session has several; always add it on `today` |
 | `app:review?session=B` | Opens the log of that workout: what was done, the heart rate chart and the raw file |
 | `app:watch?session=Run` or `app:watch?session=A&exercise=bike` | Sends that workout, or that part of it. The first time, it also explains what to do on the watch |
 

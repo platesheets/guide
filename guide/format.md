@@ -22,7 +22,7 @@ Which file the app shows:
 - Every plan needs `session`, `date`, `title` and `exercises`. Every exercise needs `id`, `name` and `sets`. The rest is optional.
 - `id`: letters, digits and `_`. Use the same `id` for the same exercise every time, so logs line up.
 - `type`: `warmup`, `normal`, `failure` or `dropset`.
-- Weight is `lb` or `kg`. For dumbbells, give the weight of one. If you don't know the weight, leave it out and say in `note` how to choose. That goes for warmup sets too. For bodyweight exercises add `"bodyweight": true`.
+- Weight is `lb` or `kg`. For a barbell, give the total with the bar; for dumbbells, the weight of one. If you don't know the weight, leave it out and say in `note` how to choose. That goes for warmup sets too. For bodyweight exercises add `"bodyweight": true`.
 - Reps: a fixed number is `reps`. A range is `reps_min` and `reps_max`, and the user taps the number they did (up to 6 choices). One-sided exercises count reps per side; say “each side” in `note`.
 - Anything timed, cardio included, uses `sec` instead of reps. For one-sided holds, `sec` is per side; add `"each_side": true` to the exercise and the stopwatch times both sides.
 - `rest` is seconds after a working set. `0` means none. Warmup sets never start it.
@@ -92,5 +92,7 @@ For a run, ride or row where the watch should time each part, such as intervals.
 
   - `sec` leaves out pauses, `m` is meters. Indoor distance is the watch’s estimate. `splits` follow the steps of the plan, or the laps on the watch.
   - `series` runs from start to end, pauses included, with one value every `every` seconds: average heart rate, and meters covered in those seconds if there is a distance. `null` means no reading. Use it for time in a zone, drift, or the last minute of an interval.
+  - Outdoors, if the user turned on Save Routes: `gps` is the distance measured along the route, for the workout and for each split. **Use it for pace instead of `m`**, which is the watch's own estimate and can be a few percent off. `km` has one entry per kilometer along the route, `up` is meters climbed, `top` in a split is the fastest speed in meters per second.
+  - `route` is a file in `log/`, such as `log/routes/2026-12-28-070210.json`: `t` (seconds from the start), `lat`, `lon` and `alt`, about one point a second. It is long, so read it with a script and only when you need it. It can show where the user lives. Never copy it anywhere.
   - `exercise` says which part of the session it was. `matched` says how the app found the session: `plan` (started from the workout on the watch), `time` (it overlapped the session) or `date` (the only one planned that day, maybe on another machine, so check it).
   - A workout that fits no plan gets its own file, such as `2026-12-28-watch-0702.json`.
