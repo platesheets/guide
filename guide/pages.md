@@ -38,7 +38,7 @@ The user may send a screenshot or describe a part in their own words (“the big
 | Discard Workout | Small text under Finish once a set is logged. It asks first, then deletes the log | Built in, after the last `app:finish` link |
 | Stopwatch and empty circle | For timed sets: time it, or log it as planned | `sec` |
 
-**A workout without sets** (cardio): `notes` in a large colored box, `cues` as What to Expect, the steps and Send to Apple Watch if there is a `watch`, then Add Note, Take Photo and Mark as Done.
+**A workout without sets** (cardio): `notes` in a large colored box, `cues` as What to Expect, the steps and Send to Apple Watch if there is a `watch`, then a box to write in, two small buttons for photos, and Mark as Done.
 
 **After (`<session>-done`)**: a summary list of what was done.
 
@@ -75,7 +75,7 @@ Put `data-session="B"` on the `<html>` of a session page.
 | `app:swap?session=B&slot=dl_bb&to=dl_smith` | Swaps the exercise in this slot (see `data-slot`) |
 | `app:rest?session=B&exercise=dl_bb&sec=180&name=Deadlift` | Opens the rest sheet. `sec` is the planned rest; the user's change lasts this workout only |
 | `app:rpe?session=B&exercise=dl_bb&n=4&name=Deadlift` | Rates a logged set, RPE 6–10 |
-| `app:note?session=B&exercise=dl_bb&name=Deadlift` | Opens a note tagged with the exercise and time. Leave out `exercise` for the whole workout. Photos are added there too; `photo=1` opens the camera right away |
+| `app:note?session=B&exercise=dl_bb&name=Deadlift` | Opens a note tagged with the exercise and time. Leave out `exercise` for the whole workout. Photos are added there too. With `photo=camera` or `photo=library` it skips the note and adds a photo right away |
 | `app:answer?session=B&id=back&value=A little` | Saves the answer to the question on the last page |
 | `app:finish?session=B&then=B-done` | Ends the workout and opens `then`. If the plan has no sets, it marks the workout done |
 | `app:discard?session=B` | Asks, then deletes this workout's log. The app adds this link by itself |
@@ -95,6 +95,7 @@ Put `data-session="B"` on the `<html>` of a session page.
 | `data-value="dl_bb.4.text"` | Becomes what was done, such as “240 × 5”. Also `lb`, `reps`, `sec`, `did` (“× 5”), `tag` (W / F / D) and `rpe` (“@8”). `load` and `unit` (“240”, “lb”) follow the user’s changes before the set is done too; so does `count`, the reps of a fixed set |
 | `data-unit="dl_bb"` | Becomes “lb” or “kg”. If it has elements inside, they stay and only `data-now` changes to `lb` or `kg`, so you can show both and mark the one in use |
 | `data-actual="dl_bb"` | All working sets of the exercise, such as “240 × 5, 4”. Empty if skipped |
+| `<textarea data-write>` | A box the user writes in, right on the page of a workout without sets. The app saves it as they type, as the note on the whole workout. An empty `<span data-photos>` shows the photos on that note |
 | `data-last="dl_bb"` | What the user did last time, such as “235 × 5; 240 × 4 · Dec 20”. Hidden if there is none. Without it, the app adds its own line above `.tools` |
 | `data-hide-if-empty` | Hides the element while its `data-actual` is empty |
 | `data-slot="dl_bb" data-option="dl_smith"` | One block for each exercise in a slot. The app shows the chosen one (default: same name as the slot). Write `hidden` on the others |

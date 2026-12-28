@@ -34,7 +34,7 @@ Which file the app shows:
 
 ## Cardio and other workouts without sets
 
-Set `exercises` to `[]`. The user sees `notes` in large text, then `cues` under “What to Expect”, a button to add a note or photo, and Mark as Done.
+Set `exercises` to `[]`. The user sees `notes` in large text, then `cues` under “What to Expect”, a box for a note, photo buttons, and Mark as Done.
 
 ```json
 {"format": 1, "session": "Z2", "date": "2026-12-30", "title": "Easy Cardio", "notes": "40 min, heart rate 137–150. Exercise bike, level 10. Elliptical if it’s taken.",
