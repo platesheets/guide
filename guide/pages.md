@@ -21,6 +21,7 @@ The user may send a screenshot or describe a part in their own words (“the big
 | Part | What it looks like | Where it comes from |
 |---|---|---|
 | Page title | Session letter and title at the top, with a link back to Up Next | `session`, `title` |
+| Today | White card above the exercises with a few lines for this workout | `notes` |
 | Jump bar | Row of small rounded buttons that stays at the top | Exercise names |
 | Warm-up list | One white card with several exercises, one round button each | Exercises whose sets are all `warmup` |
 | Exercise card | One white card for each exercise | One entry in `exercises` |
