@@ -7,7 +7,7 @@ Read `profile.md`, the new files in `log/` and the plans they came from. Then re
 3. What to change, and why
 4. What you changed in the sessions ahead
 
-Write the changed sessions, and keep about a week planned ahead.
+Write the changed sessions, and keep about a week planned ahead. To remember why you changed something, note it in `coach/`.
 
 In the log:
 

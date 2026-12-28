@@ -26,7 +26,10 @@ You write workouts as files in a folder you share with the app. You talk with th
 | `profile.md` | you | What you know about the user. It wins over this guide |
 | `plans/` | you | One file for each workout |
 | `pages/` | you, optional | Your own page designs |
+| `coach/` | you, optional | Your own notes, history and reviews, sorted any way you like. The app never opens it |
 | `log/` | the app | What the user did. Read only |
 | `AGENTS.md`, `guide/` | the app | This guide, kept up to date from https://github.com/platesheets/guide. Read only |
+
+Never put passwords, API keys or tokens anywhere in this folder.
 
 In `plans/` and `pages/`, add a new file instead of changing an old one.
