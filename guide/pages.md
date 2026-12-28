@@ -38,7 +38,7 @@ The user may send a screenshot or describe a part in their own words (“the big
 | Discard Workout | Small text under Finish once a set is logged. It asks first, then deletes the log | Built in, after the last `app:finish` link |
 | Stopwatch and empty circle | For timed sets: time it, or log it as planned | `sec` |
 
-**A workout without sets** (cardio): `notes` in a large colored box, `cues` as What to Expect, the steps and Send to Apple Watch if there is a `watch`, then a box to write in, two small buttons for photos, and Mark as Done.
+**A workout without sets** (cardio): `notes` in a large colored box, `cues` as What to Expect, the steps and Send to Apple Watch if there is a `watch`, then a box to write in, two small buttons for photos, Save, and Mark as Done.
 
 **After (`<session>-done`)**: a summary list of what was done.
 
@@ -95,7 +95,7 @@ Put `data-session="B"` on the `<html>` of a session page.
 | `data-value="dl_bb.4.text"` | Becomes what was done, such as “240 × 5”. Also `lb`, `reps`, `sec`, `did` (“× 5”), `tag` (W / F / D) and `rpe` (“@8”). `load` and `unit` (“240”, “lb”) follow the user’s changes before the set is done too; so does `count`, the reps of a fixed set |
 | `data-unit="dl_bb"` | Becomes “lb” or “kg”. If it has elements inside, they stay and only `data-now` changes to `lb` or `kg`, so you can show both and mark the one in use |
 | `data-actual="dl_bb"` | All working sets of the exercise, such as “240 × 5, 4”. Empty if skipped |
-| `<textarea data-write>` | A box the user writes in, right on the page of a workout without sets. The app saves it as they type, as the note on the whole workout. An empty `<span data-photos>` shows the photos on that note |
+| `<textarea data-write>` | A box the user writes in, right on the page of a workout without sets. The app saves it as they type, as the note on the whole workout. An empty `<span data-photos>` shows the photos on that note. `<button type="button" data-save hidden>` next to it reads “Save” while the user writes and “Saved ✓” once it is stored |
 | `data-last="dl_bb"` | What the user did last time, such as “235 × 5; 240 × 4 · Dec 20”. Hidden if there is none. Without it, the app adds its own line above `.tools` |
 | `data-hide-if-empty` | Hides the element while its `data-actual` is empty |
 | `data-slot="dl_bb" data-option="dl_smith"` | One block for each exercise in a slot. The app shows the chosen one (default: same name as the slot). Write `hidden` on the others |

@@ -47,7 +47,7 @@ Set `exercises` to `[]`. The user sees `notes` in large text, then `cues` under 
 
 ## Apple Watch workouts
 
-For a run, ride or row where the watch should time each part, such as intervals. `notes` and `cues` work as above. The user taps Send to Apple Watch.
+For a run, ride or row where the watch should time each part, such as intervals. `notes` and `cues` work as above. The user taps Send to Apple Watch and starts it from the Workout app on the watch. The watch counts down each step, taps them at every change and warns them when they leave the target.
 
 ```json
 {"format": 1, "session": "Run", "date": "2026-12-28", "title": "4×4", "notes": "Hard but even. Slow down if the last one falls apart",
@@ -61,6 +61,7 @@ For a run, ride or row where the watch should time each part, such as intervals.
 - `activity`: `run`, `walk`, `cycle`, `row`, `elliptical` or `stairs`. `indoor` is for treadmills and gym bikes.
 - Each step has `sec` or `m` (meters). With neither, the user ends it on the watch. `times` repeats the steps inside it.
 - A step can have one alert: heart rate (`hr_min`, `hr_max`) or pace in seconds per km (`pace_min` is the faster one). Leave pace out on a treadmill.
+- Give most steps a target: pace or heart rate on the hard ones, and heart rate on the recoveries (such as 110–150), so the user hears when they are back down and ready to go again.
 
 ## Logs
 
