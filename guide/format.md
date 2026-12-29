@@ -104,12 +104,12 @@ For a run, ride or row where the watch should time each part, such as intervals.
 If the user turned on Log Sleep, `log/sleep/2026-12-29.json` has the sleep that ended on that day, from Apple Health:
 
 ```json
-{"format": 1, "date": "2026-12-29", "source": "Apple Watch", "first_steps": "2026-12-29T07:12:00-08:00",
- "sleep": [{"start": "2026-12-28T23:40:00-08:00", "end": "2026-12-29T06:30:00-08:00", "min": 390}]}
+{"format": 1, "date": "2026-12-29", "first_steps": "2026-12-29T07:12:00-08:00",
+ "sleep": [{"start": "2026-12-28T23:40:00-08:00", "end": "2026-12-29T06:30:00-08:00", "min": 390, "source": "Apple Watch"}]}
 ```
 
 - `sleep`: one entry for each stretch of sleep, naps too. Being awake for less than an hour doesn't split it. `min` is minutes asleep, without the time awake.
-- `first_steps`: the first time the user walked after the longest stretch. Watches often stop recording sleep too early, so the real wake-up time is between `end` and `first_steps`.
+- `first_steps`: the first time the user walked after the night’s last stretch, naps not counted. Watches often stop recording sleep too early, so the real wake-up time is between that `end` and `first_steps`.
 - The file can still change for three days. No file means nothing was recorded, not that the user didn't sleep.
 
 ## `history.json`: lifts from before PlateSheets
