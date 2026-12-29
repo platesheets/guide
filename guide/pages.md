@@ -102,6 +102,7 @@ Put `data-session="B"` on the `<html>` of a session page.
 | `data-sort="dl_bb"` | This block can be dragged. Keep all of them under one parent. While dragging, `<html>` has `is-sorting` and the block has `is-dragging` |
 | `data-sort-fixed="s-barbell"` | Can't be dragged but keeps a place, such as a section title |
 | `data-sort-nav` | The `#id` links inside follow the new order |
+| `data-day="2026-12-29"` | Becomes “Today” or “Tomorrow” on those days. On any other day your own text stays, such as “Next · Tue 12-29” |
 | `data-rest="dl_bb"` | Becomes the user's rest time, such as “1:30” or “Off” |
 | `data-note="dl_bb"` | Becomes the user's note for this exercise; hidden if there is none. `data-note=""` shows the notes on the whole workout |
 | `data-answer="back=A little"` | Adds `is-done` when chosen |

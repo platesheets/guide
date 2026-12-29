@@ -47,7 +47,7 @@ Set `exercises` to `[]`. The user sees `notes` in large text, then `cues` under 
 
 ## Apple Watch workouts
 
-For a run, ride or row where the watch should time each part, such as intervals. `notes` and `cues` work as above. The user taps Send to Apple Watch and starts it from the Workout app on the watch. The watch counts down each step, taps them at every change and warns them when they leave the target.
+For a run, ride or row where the watch should time each part, such as intervals. `notes` and `cues` work as above. The user taps Send to Apple Watch and starts it from the Workout app on the watch. Without `watch` there is no such button and nothing appears on the watch. The watch counts down each step, taps them at every change and warns them when they leave the target.
 
 ```json
 {"format": 1, "session": "Run", "date": "2026-12-28", "title": "4×4", "notes": "Hard but even. Slow down if the last one falls apart",
@@ -94,9 +94,23 @@ For a run, ride or row where the watch should time each part, such as intervals.
   - `sec` leaves out pauses, `m` is meters. Indoor distance is the watch’s estimate. `splits` follow the steps of the plan, or the laps on the watch.
   - `series` runs from start to end, pauses included, with one value every `every` seconds: average heart rate, and meters covered in those seconds if there is a distance. `null` means no reading. Use it for time in a zone, drift, or the last minute of an interval.
   - Outdoors, if the user turned on Save Routes: `gps` is the distance measured along the route, for the workout and for each split. **Use it for pace instead of `m`**, which is the watch's own estimate and can be a few percent off. `km` has one entry per kilometer along the route, `up` is meters climbed, `top` in a split is the fastest speed in meters per second.
+  - `watts` in a split of a run is the average running power, from the watch.
   - `route` is a file in `log/`, such as `log/routes/2026-12-28-070210.json`: `t` (seconds from the start), `lat`, `lon` and `alt`, about one point a second. It is long, so read it with a script and only when you need it. It can show where the user lives. Never copy it anywhere.
   - `exercise` says which part of the session it was. `matched` says how the app found the session: `plan` (started from the workout on the watch), `time` (it overlapped the session) or `date` (the only one planned that day, maybe on another machine, so check it).
   - A workout that fits no plan gets its own file, such as `2026-12-28-watch-0702.json`.
+
+## Sleep
+
+If the user turned on Log Sleep, `log/sleep/2026-12-29.json` has the sleep that ended on that day, from Apple Health:
+
+```json
+{"format": 1, "date": "2026-12-29", "source": "Apple Watch", "first_steps": "2026-12-29T07:12:00-08:00",
+ "sleep": [{"start": "2026-12-28T23:40:00-08:00", "end": "2026-12-29T06:30:00-08:00", "min": 390}]}
+```
+
+- `sleep`: one entry for each stretch of sleep, naps too. Being awake for less than an hour doesn't split it. `min` is minutes asleep, without the time awake.
+- `first_steps`: the first time the user walked after the longest stretch. Watches often stop recording sleep too early, so the real wake-up time is between `end` and `first_steps`.
+- The file can still change for three days. No file means nothing was recorded, not that the user didn't sleep.
 
 ## `history.json`: lifts from before PlateSheets
 
