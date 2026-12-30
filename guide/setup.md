@@ -3,7 +3,7 @@
 1. **Find the shared folder before anything else.** Test what you can write to from where you run now; don't guess.
    - iCloud Drive, if you run on the user's Mac: a folder called `PlateSheets` at the top level (`~/Library/Mobile Documents/com~apple~CloudDocs/PlateSheets`)
    - GitHub, if you can push to the user's private repositories: a private one called `platesheets`
-   - Both work: ask if the user also wants to talk to you from a phone or the web. Yes: GitHub. No: iCloud Drive.
+   - Both work: GitHub, if the user has an account. iCloud Drive can be slow to sync, and the app saves no health data there (heart rate, sleep, routes), because Apple doesn't allow it.
    - Neither works, but the user could connect GitHub to you: tell them how, then try again.
    - Neither works at all: stop. Say plainly that you can't be the coach from here and that it takes an agent that can write to one of those two. The app can't read any other place yet; if you can write somewhere else, follow [feedback.md](feedback.md).
 2. **Ask in one message:** goal, days and time, equipment, injuries, recent training and what they can lift, lb or kg, language for notes, and whether they have an Apple Watch.
