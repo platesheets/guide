@@ -28,6 +28,7 @@ Which file the app shows:
 - `rest` is seconds after each set, warmups included. `0` means none. The user can skip it.
 - `superset`: the same short name (such as `"s1"`) on the exercises done in turns. The app goes from one to the next without a rest, and rests after the last.
 - Exercises with only warmup sets go first. The app groups them.
+- `bar`: the weight of the bar, in the same unit as the sets, such as `45`. The app then shows which plates go on each side. Use `0` for plates with no bar weight to count, such as a leg press. Without it, the app assumes a 45 lb or 20 kg bar when the name says barbell, and shows nothing for a Smith machine. The user can change the bar in the app.
 - `alt_of`: the `id` of the exercise this one can replace. Put it right after that exercise. The user gets a Swap button. If nothing fits, don't add one. It is a full exercise with its own `sets`: `{"id": "leg_press", "name": "Leg Press", "alt_of": "goblet_squat", "sets": [...]}`.
 - `"on": "watch"`: done on a watch. The app shows it without sets. Add `watch` (below) to send it to Apple Watch.
 - `note` is 60 characters or fewer in Chinese, about 100 in English.
