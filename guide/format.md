@@ -25,7 +25,7 @@ Which file the app shows:
 - Weight is `lb` or `kg`. For a barbell, give the total with the bar; for dumbbells, the weight of one. If you don't know the weight, leave it out and say in `note` how to choose. That goes for warmup sets too. For bodyweight exercises add `"bodyweight": true`.
 - Reps: a fixed number is `reps`. A range is `reps_min` and `reps_max`, and the user taps the number they did (up to 6 choices). One-sided exercises count reps per side; say “each side” in `note`.
 - Anything timed, cardio included, uses `sec` instead of reps. For one-sided holds, `sec` is per side; add `"each_side": true` to the exercise and the stopwatch times both sides.
-- `rest` is seconds after a working set. `0` means none. Warmup sets never start it.
+- `rest` is seconds after each set, warmups included. `0` means none. The user can skip it.
 - `superset`: the same short name (such as `"s1"`) on the exercises done in turns. The app goes from one to the next without a rest, and rests after the last.
 - Exercises with only warmup sets go first. The app groups them.
 - `alt_of`: the `id` of the exercise this one can replace. Put it right after that exercise. The user gets a Swap button. If nothing fits, don't add one. It is a full exercise with its own `sets`: `{"id": "leg_press", "name": "Leg Press", "alt_of": "goblet_squat", "sets": [...]}`.

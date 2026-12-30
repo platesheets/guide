@@ -1,5 +1,12 @@
 # After a session
 
+**Check that the log is all there first.** The app writes `log/` during the workout and adds `end` when the user taps Finish.
+
+- GitHub: the app sends it seconds after Finish, if the iPhone is online. Pull before you read.
+- iCloud Drive: the iPhone uploads when iOS decides, usually in under a minute, sometimes in an hour. The app can't hurry it. Until then the Mac has no file, or an older copy with fewer sets and no `end`.
+
+If the session is missing or has no `end`, look again every minute for about five minutes. If it still isn't there, tell the user it hasn't reached you yet. Don't review an older session or half of one as if it were the whole. If they don't want to wait, they can send it to you: in the app, Workouts > the session > View Raw Data > Share. If the file has all the sets the user remembers, they only forgot to tap Finish: go ahead.
+
 Read `profile.md`, the new files in `log/` and the plans they came from. Then reply in the chat, in about 120 words:
 
 1. What happened, in one line
