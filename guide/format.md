@@ -47,7 +47,7 @@ Set `exercises` to `[]`. The user sees `notes` in large text, then `cues` under 
 
 ## Apple Watch workouts
 
-For a run, ride or row where the watch should time each part, such as intervals. `notes` and `cues` work as above. The user taps Send to Apple Watch and starts it from the Workout app on the watch. Without `watch` there is no such button and nothing appears on the watch. The watch counts down each step, taps them at every change and warns them when they leave the target.
+For a run, ride or row where the watch should time each part, such as intervals. `notes` and `cues` work as above. The user taps Send to Apple Watch and starts it from the Workout app on the watch. Without `watch` there is no such button. The watch counts down each step, taps them at every change and warns them when they leave the target.
 
 ```json
 {"format": 1, "session": "Run", "date": "2026-12-28", "title": "4×4", "notes": "Hard but even. Slow down if the last one falls apart",
@@ -57,6 +57,7 @@ For a run, ride or row where the watch should time each part, such as intervals.
   {"kind": "cooldown", "sec": 300}]}}
 ```
 
+- Strength sessions need no `watch`. If the user turned on Sync to Watch Automatically, they appear on the watch by themselves, without steps, to record heart rate and calories.
 - `watch` on the plan is a whole workout, and `exercises` can be left out. `watch` on an exercise with `"on": "watch"` is one part of a gym session, such as a finisher.
 - `activity`: `run`, `walk`, `cycle`, `row`, `elliptical` or `stairs`. `indoor` is for treadmills and gym bikes.
 - Each step has `sec` or `m` (meters). With neither, the user ends it on the watch. `times` repeats the steps inside it.
@@ -82,7 +83,7 @@ For a run, ride or row where the watch should time each part, such as intervals.
 - The user can switch an exercise between lb and kg, so a log can be in the other unit. Write the next plan in the unit they logged.
 - Timed sets have `sec` instead of `reps`; `sec2` is the second side. `rpe` and `end` are there only if the user filled them in or tapped Finish.
 - In `feedback`, `exercise` is the exercise the note was written on. `after` is the last set logged before it. `photos` are files in `log/`, so the one above is `log/photos/2026-12-29-073310.jpg`. The app makes them small. Read only, like the rest of `log/`.
-- `watch`: workouts read from Apple Health, if the user turned that on.
+- `watch`: workouts read from Apple Health, if the user turned on Save Workout Data. In a strength session, an entry with `"activity": "strength"` has the heart rate and calories of the whole session. No entry means the user didn't record it on a watch.
 
 ```json
 "watch": [{"id": "…", "activity": "run", "indoor": false, "start": "2026-12-28T07:02:10-07:00", "end": "2026-12-28T07:46:00-07:00",
@@ -101,7 +102,7 @@ For a run, ride or row where the watch should time each part, such as intervals.
 
 ## Sleep
 
-If the user turned on Log Sleep, `log/sleep/2026-12-29.json` has the sleep that ended on that day, from Apple Health:
+If the user turned on Save Sleep Data, `log/sleep/2026-12-29.json` has the sleep that ended on that day, from Apple Health:
 
 ```json
 {"format": 1, "date": "2026-12-29", "first_steps": "2026-12-29T07:12:00-08:00",
