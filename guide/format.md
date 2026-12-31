@@ -44,7 +44,18 @@ Set `exercises` to `[]`. The user sees `notes` in large text, then `cues` under 
 
 - `notes`: the target in one or two short sentences, such as time and heart rate.
 - `cues`: 3 to 5 lines on setting up the machine, how it should feel and what to do when it doesn't.
-- Name the machine, how to set it up (level, seat, speed), and a second choice in case it's taken. If the user rides the second choice, it still counts for this workout.
+- Name the machine and how to set it up (level, seat, speed).
+- `options`: other ways to do this workout, such as another machine or another set of intervals. The user gets a Swap button next to the title and picks one without asking you. The page and the workout on the watch both change, for that day only.
+
+```json
+"note": "Outdoors",
+"options": [
+ {"id": "treadmill", "title": "4×8 Treadmill", "note": "Raining or icy", "notes": "6.8 mph, incline 1%", "watch": {"activity": "run", "indoor": true, "steps": [ … ]}},
+ {"id": "elliptical", "title": "4×4 Elliptical", "note": "Easy on the knees", "notes": "Push and pull the handles", "watch": {"activity": "elliptical", "steps": [ … ]}}]
+```
+
+- Each option is a full workout of its own: `id` and `title`, then `notes`, `cues` and `watch` as needed. Nothing is copied from the plan, so an option without `watch` has no steps. `note` is a few words on when to pick it; `note` on the plan does the same for the original.
+- `options` work only in a workout without sets. For one exercise in a gym session, use `alt_of`. An app that hasn't been updated shows the original only.
 
 ## Apple Watch workouts
 
@@ -79,6 +90,7 @@ For a run, ride or row where the watch should time each part, such as intervals.
 
 - A second workout of the same session on the same day is `2026-12-29-B.2.json`. Notes written outside a workout are in `2026-12-29-feedback.json`.
 - One logged set is enough for a session to count as done, with or without `end`. A workout without sets has `"done": true` once the user marks it; `start` and `end` are then only when they tapped, not how long it took. `plan` is the date of the plan that was done, without the extra letter. `page` is there only when you wrote the page yourself.
+- `option`: the `id` from `options` the user switched to in a workout without sets. Not there means the original, or that they did something else without telling the app: `activity` in `watch` shows what it was.
 - `swaps`: slot → what was done instead; its sets are logged under the new `id`. `rests`: rest the user changed (`0` = off, often a superset). `order`: the order after dragging. `counts`: how many sets the exercise had after the user added some, warmups included. `removed`: sets the user took out; the others keep their `n`. All five last for that workout only.
 - The user can delete a workout. Its file is then gone; don't write it again, and plan as if it never happened.
 - The user can switch an exercise between lb and kg, so a log can be in the other unit. Write the next plan in the unit they logged.

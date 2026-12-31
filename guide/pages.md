@@ -38,7 +38,7 @@ The user may send a screenshot or describe a part in their own words (“the big
 | Discard Workout | Small text under Finish once a set is logged. It asks first, then deletes the log | Built in, after the last `app:finish` link |
 | Stopwatch and empty circle | For timed sets: time it, or log it as planned | `sec` |
 
-**A workout without sets** (cardio): `notes` in a large colored box, `cues` as What to Expect, the steps and Send to Apple Watch if there is a `watch`, then a box to write in, two small buttons for photos, Save, and Mark as Done.
+**A workout without sets** (cardio): a round Swap button right of the title if the plan has `options`, `notes` in a large colored box, `cues` as What to Expect, the steps and Send to Apple Watch if there is a `watch`, then a box to write in, two small buttons for photos, Save, and Mark as Done.
 
 **After (`<session>-done`)**: a summary list of what was done.
 
@@ -71,7 +71,7 @@ Put `data-session="B"` on the `<html>` of a session page.
 | `app:stopwatch?session=B&exercise=hollow_rock&n=1&target=30&type=normal` | Stopwatch. It signals at `target` and keeps counting. Stopping it logs the real seconds. With `each_side` in the plan it times both sides |
 | `app:timer?sec=180` | Counts down, logs nothing |
 | `app:history?session=B&exercise=dl_bb&name=Deadlift` | Lists what the user did on this exercise before |
-| `app:choose?session=B&slot=dl_bb` | Opens a sheet with the exercises this slot can use, taken from the plan's `alt_of` |
+| `app:choose?session=B&slot=dl_bb` | Opens a sheet with the exercises this slot can use, taken from the plan's `alt_of`. Without `slot`, the `options` of a workout without sets. Once the user picks one, the app shows its built-in page instead of yours |
 | `app:swap?session=B&slot=dl_bb&to=dl_smith` | Swaps the exercise in this slot (see `data-slot`) |
 | `app:rest?session=B&exercise=dl_bb&sec=180&name=Deadlift` | Opens the rest sheet. `sec` is the planned rest; the user's change lasts this workout only |
 | `app:rpe?session=B&exercise=dl_bb&n=4&name=Deadlift` | Rates a logged set, RPE 6–10 |
@@ -103,6 +103,7 @@ Put `data-session="B"` on the `<html>` of a session page.
 | `data-sort-fixed="s-barbell"` | Can't be dragged but keeps a place, such as a section title |
 | `data-sort-nav` | The `#id` links inside follow the new order |
 | `data-day="2026-12-29"` | Becomes “Today” or “Tomorrow” on those days. On any other day your own text stays, such as “Next · Tue 12-29” |
+| `data-plan="R48.2026-12-31.title"` | Becomes the title (or `notes`) of the option the user picked for that workout. Until then your own text stays. Use it on `today` for a workout with `options` |
 | `data-rest="dl_bb"` | Becomes the user's rest time, such as “1:30” or “Off” |
 | `data-note="dl_bb"` | Becomes the user's note for this exercise; hidden if there is none. `data-note=""` shows the notes on the whole workout |
 | `data-answer="back=A little"` | Adds `is-done` when chosen |
