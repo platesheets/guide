@@ -105,7 +105,7 @@ For a run, ride or row where the watch should time each part, such as intervals.
   "series": {"every": 10, "hr": [98,104,null,111], "m": [25,28,28,29]}}]
 ```
 
-  - `sec` leaves out pauses, `m` is meters. Indoor distance is the watch’s estimate. `splits` follow the steps of the plan, or the laps on the watch.
+  - `sec` leaves out pauses, `m` is meters. Indoor distance is the watch’s estimate. `splits` are the steps as they ran on the watch, so a step that was skipped or cut short shows its real length; `planned` is then the seconds in the plan. If the watch kept no steps, the app cuts `splits` by the times in the plan, or uses the laps on the watch. A split without a `name` could not be matched to the plan.
   - `series` runs from start to end, pauses included, with one value every `every` seconds: average heart rate, and meters covered in those seconds if there is a distance. `null` means no reading. Use it for time in a zone, drift, or the last minute of an interval.
   - Outdoors, if the user turned on Save Routes: `gps` is the distance measured along the route, for the workout and for each split. **Use it for pace instead of `m`**, which is the watch's own estimate and can be a few percent off. `km` has one entry per kilometer along the route, `up` is meters climbed, `top` in a split is the fastest speed in meters per second.
   - `watts` in a split of a run is the average running power, from the watch.
