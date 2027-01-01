@@ -16,7 +16,7 @@ You write workouts as files in a folder you share with the app. You talk with th
 | The user wants a review of a session | [guide/review.md](guide/review.md) |
 | You plan or change sessions | [guide/planning.md](guide/planning.md) |
 | You write any file | [guide/format.md](guide/format.md) |
-| The user wants a page to look different | [guide/pages.md](guide/pages.md) |
+| The user wants a page to look different, or pictures of the exercises | [guide/pages.md](guide/pages.md) |
 | Something in the app or this guide is wrong or missing | [guide/feedback.md](guide/feedback.md) |
 
 ## The shared folder

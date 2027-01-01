@@ -1,6 +1,6 @@
 # Pages
 
-Without files in `pages/`, the app draws every page itself. Write one only when the user wants a different look.
+Without files in `pages/`, the app draws every page itself. Write one only when the user wants a different look, or pictures of the exercises.
 
 File names are `<page>.<date>.html`. A session page belongs to the plan with the same date. A plan with no page of its own gets the built-in look. `today` is the home page, `A` is session A, and `A-done` is the page after it.
 
@@ -55,6 +55,15 @@ First see what the request needs:
 A page is plain HTML and CSS for a phone held upright. `pages/style.css` has the default look; use it, change it or skip it. The app opens `today` first. On `today`, link every workout you list with `app:open`, and only list ones that have a plan.
 
 **Not allowed:** scripts (`<script>`, `onclick`, `javascript:`), outside addresses, `<iframe>`. They won't run. Images go in `pages/img/`. Use fonts that come with iOS. Fold things with `<details>`; jump within a page with `#id`.
+
+**Exercise pictures** are up to you and the user. The app has none of its own, and the pages it draws itself show none, so they need a page.
+
+- Save each file in `pages/img/` and use it as `<img src="img/pull_up.gif" alt="">`. GIF (it plays), JPG, PNG, WebP and SVG work, under 8 MB each. A page can't show a picture from the web, and some tools can only save text files, not pictures.
+- In `pages/style.css`, `<span class="ph">` around a picture makes a small one, and `<div class="how">` inside the How-to makes a row of larger ones. Both turn pictures gray.
+- Places to look. None has every exercise, and each has its own terms:
+  - [free-exercise-animations](https://github.com/RobinJue/free-exercise-animations): moving pictures with the working muscles marked. New, about 150 exercises so far. CC BY 4.0
+  - [free-exercise-db](https://github.com/yuhonas/free-exercise-db): start and end photos of more than 800 exercises. It says not to assume the photos are public domain
+  - [wger](https://wger.de): pictures for some of its exercises, each with its own license
 
 Put `data-session="B"` on the `<html>` of a session page.
 
